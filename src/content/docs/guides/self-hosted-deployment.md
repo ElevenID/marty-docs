@@ -12,7 +12,11 @@ integrator owns installation, monitoring, backup, recovery, and production
 operation. The current commercial direction excludes managed hosting,
 guaranteed support response, an uptime SLA, or 24/7 operations.
 
-Use the active service-plane documentation for an actual installation:
+The [Platform repository](https://github.com/ElevenID/platform) maintains the
+standalone installer source. Its [ownership and qualification notes](https://github.com/ElevenID/platform/blob/main/docs/ownership.md)
+track the release and installed lifecycle checks.
+
+For existing installer releases, use the application guides below:
 
 - [Installer bootstrap, requirements, and admission](https://github.com/ElevenID/marty-ui/blob/main/docs/installer-bootstrap.md)
 - [Exact-release disposable qualification](https://github.com/ElevenID/marty-ui/blob/main/docs/selfhost-disposable-qualification-runbook.md)
