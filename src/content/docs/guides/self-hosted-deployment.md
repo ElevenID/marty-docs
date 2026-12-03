@@ -18,9 +18,9 @@ track the release and installed lifecycle checks.
 
 For existing installer releases, use the application guides below:
 
-- [Installer bootstrap, requirements, and admission](https://github.com/ElevenID/marty-ui/blob/main/docs/installer-bootstrap.md)
-- [Exact-release disposable qualification](https://github.com/ElevenID/marty-ui/blob/main/docs/selfhost-disposable-qualification-runbook.md)
-- [Console-free source composition and its qualification boundary](https://github.com/ElevenID/marty-ui/blob/main/docs/SELFHOST_API_ONLY.md)
+- [Installer bootstrap, requirements, and admission](https://github.com/ElevenID/application/blob/main/docs/installer-bootstrap.md)
+- [Exact-release disposable qualification](https://github.com/ElevenID/application/blob/main/docs/selfhost-disposable-qualification-runbook.md)
+- [Console-free source composition and its qualification boundary](https://github.com/ElevenID/application/blob/main/docs/SELFHOST_API_ONLY.md)
 
 The current installer source targets Linux amd64 and requires a nonroot process
 with no-new-privileges, a preinstalled Docker client and Compose plugin, and an

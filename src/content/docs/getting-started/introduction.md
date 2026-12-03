@@ -34,9 +34,9 @@ and 24/7 operations are not included. Released scope and any commercial terms
 must be explicit in the applicable order and component licenses.
 
 Delivery work prioritizes Linux amd64 and API/CLI use. Review the current
-[installer requirements and admission rules](https://github.com/ElevenID/marty-ui/blob/main/docs/installer-bootstrap.md)
+[installer requirements and admission rules](https://github.com/ElevenID/application/blob/main/docs/installer-bootstrap.md)
 before selecting a release. The
-[console-free source profile](https://github.com/ElevenID/marty-ui/blob/main/docs/SELFHOST_API_ONLY.md)
+[console-free source profile](https://github.com/ElevenID/application/blob/main/docs/SELFHOST_API_ONLY.md)
 has a separate qualification boundary; a source overlay does not establish a
 qualified headless installer distribution.
 
