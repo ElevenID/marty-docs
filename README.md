@@ -2,6 +2,15 @@
 
 This repository builds the static developer documentation at
 [docs.elevenidllc.com](https://docs.elevenidllc.com) with Astro and Starlight.
+
+## Read the docs
+
+- [Quick start](https://docs.elevenidllc.com/getting-started/quickstart/) for your first credential workflow.
+- [API overview](https://docs.elevenidllc.com/api/overview/) for issuance, verification, and trust registry endpoints.
+- [Self-hosted deployment guide](https://docs.elevenidllc.com/guides/self-hosted-deployment/) for the supported deployment paths.
+
+## Develop the docs
+
 Content lives in `src/content/docs/`; navigation, site identity and the active
 `src/assets/logo.svg` are configured in `astro.config.mjs`. Files in `public/`
 are copied as static assets.
