@@ -1,11 +1,28 @@
-FROM node:24-alpine@sha256:a0b9bf06e4e6193cf7a0f58816cc935ff8c2a908f81e6f1a95432d679c54fbfd AS builder
+# syntax=docker/dockerfile:1.7
+FROM scratch AS node-distribution
+ADD --checksum=sha256:6c172a9ab6718f7b801fb5a7bd486af2ee5e32758086a04b84fcce2aa77095e6 https://nodejs.org/dist/v24.22.1/node-v24.22.1-linux-x64.tar.xz /node.tar.xz
+
+FROM ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd AS builder
+ARG TARGETARCH
+RUN test "$TARGETARCH" = amd64 \
+    && apt-get --error-on=any update \
+    && apt-get install -y --no-install-recommends ca-certificates libstdc++6 xz-utils \
+    && rm -rf /var/lib/apt/lists/*
+RUN --mount=type=bind,from=node-distribution,source=/node.tar.xz,target=/tmp/node.tar.xz,readonly \
+    tar -xJf /tmp/node.tar.xz --directory /usr/local --strip-components=1 \
+    && test "$(node --version)" = v24.22.1
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM nginx:alpine
+FROM ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
+RUN apt-get --error-on=any update \
+    && apt-get install -y --no-install-recommends nginx \
+    && rm -rf /var/lib/apt/lists/* /etc/nginx/sites-enabled/default
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=builder /app/dist /usr/share/nginx/html
 EXPOSE 80
+STOPSIGNAL SIGQUIT
+CMD ["nginx", "-g", "daemon off;"]
