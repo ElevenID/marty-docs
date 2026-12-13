@@ -185,4 +185,4 @@ need an explicitly extended client and their own acceptance evidence.
 
 Sources: [public API and issuer orchestration](https://github.com/ElevenID/marty-ui/blob/b7c7055830722d10512ccac042b1e0abe0e1ecec/rust/services/gateway/src/runtime_profile_operations.rs),
 [organization service-principal handling](https://github.com/ElevenID/marty-ui/blob/b7c7055830722d10512ccac042b1e0abe0e1ecec/rust/services/organization/src/grpc_service.rs),
-and [native lifecycle recovery](https://github.com/ElevenID/marty-ui/blob/main/docs/installer-lifecycle.md).
+and [native lifecycle recovery](https://github.com/ElevenID/application/blob/main/docs/installer-lifecycle.md).
